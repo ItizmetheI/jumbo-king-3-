@@ -1,39 +1,50 @@
-# Jumbo King Burger — bright theme
+# Jumbo King Burger
 
-Second visual direction, kept separate from the charcoal theme in
-`jumbo-king-2-` so both stay available as examples.
+Single-page site built on the real brand. No build step, no dependencies — open
+`index.html` or serve the folder with any static host.
 
-Single page, no build step, no dependencies — open `index.html` or serve the
-folder with any static host. Styles, illustrations and scripts are all inline,
-so there is nothing to bundle and no external requests. The burgers are
-hand-built SVG, not photography.
+## Brand
 
-## How this differs from the charcoal theme
-
-| | Charcoal (`jumbo-king-2-`) | Bright (this repo) |
-|---|---|---|
-| Ground | Near-black charcoal | Warm cream |
-| Accent | Flame orange, single hue | Tomato red, griddle gold, pickle green |
-| Display type | Impact, condensed poster caps | Rounded friendly sans |
-| Surfaces | Flat, hairline borders | Soft shadows, rounded cards |
-| Voice | Punk, attitude-led | Hungry and friendly |
-
-## Palette
+Palette sampled directly from the logo artwork, not chosen by eye:
 
 | Token | Value | Role |
 |---|---|---|
-| `--cream` | `#FFF6E6` | Page background |
-| `--paper` | `#FFFFFF` | Cards and raised surfaces |
-| `--tomato` | `#E23B2E` | Primary actions, headline accent |
-| `--gold` | `#F4A62A` | Secondary actions, step markers, hero light |
-| `--pickle` | `#4F9E36` | Open-now status, price sticker |
-| `--ink` | `#2A1D14` | Body text |
+| `--orange` | `#F27403` | Buttons, fills, accents on dark grounds |
+| `--orange-ink` | `#B35400` | Small text on light grounds (full orange fails contrast on cream) |
+| `--red` | `#DF1316` | Banner, item numbers, deal band |
+| `--ink` | `#191D20` | Body text, borders, dark ground |
+| `--cream` | `#FFF3E4` | Page ground |
+| `--brown` | `#3C2517` | Behind food images while they load |
 
-Display type is Arial Rounded MT Bold with a system fallback chain; body and UI
-run on the system sans stack. No webfonts are loaded.
+Three grounds only — cream, ink, red. One border width, one radius, one shadow.
+Display type is Arial Black with a system fallback chain; no webfonts are loaded.
+
+## Menu
+
+Items, descriptions and prices are transcribed from the in-store printed menu
+(`pic/menu-photo-1.jpg` in the working folder). Nine signature burgers and
+sandwiches, sides, daily deals, kids meals, breakfast, desserts and beverages.
+
+Each item's description is the prompt used to generate its photograph, which
+doubles as the ingredient list.
+
+## Images
+
+`assets/img/` — food photography plus the logo.
+
+The food shots were supplied as phone screenshots. They were cropped
+programmatically: photo region detected by colour, then the status bar, prompt
+bubble, keyboard and the Edit/download/share overlay pills removed. The
+mozzarella board was cropped to drop a third-party brand mark. The logo
+background was flood-filled from the corners to transparency so interior whites
+survive.
+
+Source resolution is modest (roughly 400px for the cropped shots, 1100px for the
+hero). Good for cards, adequate for the hero. If higher-resolution originals
+turn up, drop them in at the same filenames.
 
 ## Still to fill in
 
-Addresses, phone numbers, real prices, and the social and legal links are
-placeholders. Deals and opening hours are written copy, not real offers — swap
-them before this goes in front of a customer.
+Addresses, opening hours, phone numbers, and the social and legal links are
+placeholders. Everything else — items, prices, descriptions, taglines — comes
+from the client's own menu.

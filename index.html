@@ -3,660 +3,544 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jumbo King Burger — Hot, stacked and ready</title>
-<meta name="description" content="Flame-grilled burgers, chicken and meat-free, stacked high and served hot. Come hungry.">
-<meta name="theme-color" content="#10362A">
+<title>Jumbo King Burger — Flame-Grilled. Bigger. Bolder. Better.</title>
+<meta name="description" content="Flame-grilled burgers, chicken, fish and breakfast. Jumbo King Burger — the one, the only.">
+<meta name="theme-color" content="#F27403">
+<link rel="icon" href="assets/img/logo.png">
 <style>
-  /* ═══════════════════════════════════════════════════════════
-     ONE SYSTEM. Three grounds, one accent, one border, one
-     radius, one shadow. Nothing is added outside these tokens.
-     ═══════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════════
+     Palette sampled directly from the Jumbo King logo:
+     orange #F27403 · red #DF1316 · ink #191D20 · brown #3C2517
+     Three grounds. One border, one radius, one shadow. No extras.
+     ═══════════════════════════════════════════════════════════════ */
   :root {
-    /* grounds — only three exist */
-    --cream: #FFF4E2;
-    --green: #10362A;
-    --tomato: #D93B2B;
-    /* ink + accent */
-    --ink: #1B1410;
-    --butter: #F6C445;
-    --tomato-dark: #BC2E20;
+    --orange: #F27403;
+    --orange-dk: #D45F00;
+    --orange-ink: #B35400;   /* small text on light grounds */
+    --red: #DF1316;
+    --ink: #191D20;
+    --brown: #3C2517;
+    --cream: #FFF3E4;
+    --white: #FFFFFF;
 
-    /* one of each */
     --border: 3px;
-    --radius: 20px;
+    --radius: 18px;
     --pill: 999px;
     --lift: 5px;
 
     --display: "Arial Black", "Segoe UI Black", "Helvetica Neue", Helvetica, sans-serif;
     --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-    /* one spacing scale */
     --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
     --s6:32px; --s7:40px; --s8:56px; --s9:80px;
-    --max: 1180px;
+    --max: 1200px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--ui); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  h1,h2,h3,h4,p,ul,li,figure { margin: 0; }
-  ul { padding: 0; list-style: none; }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; }
-  :focus-visible { outline: var(--border) solid var(--tomato); outline-offset: 3px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--s5); }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--ui); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2,h3,h4,p,ul,li,figure { margin:0; }
+  ul { padding:0; list-style:none; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; max-width:100%; }
+  button { font:inherit; }
+  :focus-visible { outline:var(--border) solid var(--orange); outline-offset:3px; }
+  .wrap { max-width:var(--max); margin:0 auto; padding:0 var(--s5); }
 
-  /* ── grounds: each sets ink + panel, everything else inherits ── */
-  .on-cream  { background: var(--cream);  --fg: var(--ink);   --mut: #7C6552; --panel: #FFFFFF; --line: var(--ink); }
-  .on-green  { background: var(--green);  --fg: #F3EAD8;      --mut: #A9C0B2; --panel: #174535; --line: #F3EAD8; }
-  .on-tomato { background: var(--tomato); --fg: var(--cream); --mut: #F8CFC7; --panel: var(--tomato-dark); --line: var(--cream); }
-  .on-cream, .on-green, .on-tomato { color: var(--fg); }
+  /* grounds */
+  .on-cream  { background:var(--cream);  --fg:var(--ink);   --mut:#7A6552; --panel:var(--white); --line:var(--ink); }
+  .on-ink    { background:var(--ink);    --fg:var(--cream); --mut:#A9A29A; --panel:#22272A;      --line:var(--cream); }
+  .on-red    { background:var(--red);    --fg:var(--cream); --mut:#FAD2CE; --panel:#C50F12;      --line:var(--cream); }
+  .on-cream,.on-ink,.on-red { color:var(--fg); }
 
-  /* ── type: one scale, used everywhere ── */
-  .d1, .d2, .d3 { font-family: var(--display); text-transform: uppercase; letter-spacing: -.03em; line-height: .9; text-wrap: balance; }
-  .d1 { font-size: clamp(48px, 10vw, 128px); }
-  .d2 { font-size: clamp(34px, 5.8vw, 76px); }
-  .d3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent, var(--tomato)); }
-  .eyebrow::before { content: ""; width: 26px; height: 4px; background: currentColor; }
-  .on-green .eyebrow { --accent: var(--butter); }
-  .on-tomato .eyebrow { --accent: var(--cream); }
-  .lede { color: var(--mut); max-width: 52ch; }
+  /* type */
+  .d1,.d2,.d3 { font-family:var(--display); text-transform:uppercase; letter-spacing:-.03em; line-height:.92; text-wrap:balance; }
+  .d1 { font-size:clamp(40px,7.5vw,92px); }
+  .d2 { font-size:clamp(30px,4.8vw,60px); }
+  .d3 { font-size:clamp(19px,2vw,24px); line-height:1.05; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--accent,var(--orange-ink)); }
+  .eyebrow::before { content:""; width:24px; height:4px; background:currentColor; }
+  .on-ink .eyebrow, .on-red .eyebrow { --accent:var(--orange); }
+  .on-red .eyebrow { --accent:var(--cream); }
+  .lede { color:var(--mut); max-width:54ch; }
 
-  /* ── one button ── */
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-    font-size: 15px; font-weight: 800; padding: 13px 24px; border-radius: var(--pill);
-    background: var(--tomato); color: var(--cream);
-    border: var(--border) solid var(--line); box-shadow: var(--lift) var(--lift) 0 var(--line);
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .btn:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--line); }
-  .btn.quiet { background: transparent; color: var(--fg); }
-  .on-tomato .btn { background: var(--butter); color: var(--ink); }
+  /* buttons */
+  .btn { display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:15px; font-weight:800;
+    padding:13px 24px; border-radius:var(--pill); background:var(--orange); color:var(--ink);
+    border:var(--border) solid var(--line); box-shadow:var(--lift) var(--lift) 0 var(--line);
+    transition:transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--line); }
+  .btn.quiet { background:transparent; color:var(--fg); }
 
-  /* ── one panel ── */
-  .panel {
-    background: var(--panel); color: var(--fg);
-    border: var(--border) solid var(--line); border-radius: var(--radius);
-    box-shadow: var(--lift) var(--lift) 0 var(--line);
-  }
+  .panel { background:var(--panel); border:var(--border) solid var(--line); border-radius:var(--radius); box-shadow:var(--lift) var(--lift) 0 var(--line); }
 
-  /* ── nav ── */
-  nav.bar { position: sticky; top: 0; z-index: 40; border-bottom: var(--border) solid var(--ink); }
-  nav.bar .wrap { display: flex; align-items: center; gap: var(--s5); padding-top: var(--s3); padding-bottom: var(--s3); flex-wrap: wrap; }
-  .logo { font-family: var(--display); font-size: 24px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
-  .logo small { display: block; font-family: var(--ui); font-size: 10px; font-weight: 800; letter-spacing: .18em; opacity: .6; }
-  .navlinks { display: flex; gap: var(--s5); margin-left: auto; font-size: 15px; font-weight: 800; flex-wrap: wrap; }
-  .navlinks a { padding-bottom: 2px; border-bottom: var(--border) solid transparent; }
-  .navlinks a:hover { border-bottom-color: var(--tomato); }
-  .navcta { display: flex; gap: var(--s2); }
+  /* nav */
+  nav.bar { position:sticky; top:0; z-index:40; border-bottom:var(--border) solid var(--ink); }
+  nav.bar .wrap { display:flex; align-items:center; gap:var(--s5); padding:var(--s2) var(--s5); flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:var(--s3); }
+  .brand img { width:58px; height:58px; object-fit:contain; }
+  .brand span { font-family:var(--display); font-size:19px; line-height:1; text-transform:uppercase; letter-spacing:-.03em; }
+  .brand small { display:block; font-family:var(--ui); font-size:9px; font-weight:800; letter-spacing:.18em; color:var(--red); }
+  .navlinks { display:flex; gap:var(--s5); margin-left:auto; font-size:15px; font-weight:800; flex-wrap:wrap; }
+  .navlinks a { padding-bottom:2px; border-bottom:var(--border) solid transparent; }
+  .navlinks a:hover { border-bottom-color:var(--orange); }
 
-  /* ── hero ── */
-  header.hero { position: relative; padding: var(--s8) 0 var(--s9); }
-  header.hero .wrap { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--s4); text-align: center; }
-  .hero .d1 .row2 { display: block; color: var(--tomato); }
-  .hero-art { position: relative; width: min(460px, 76vw); margin-top: var(--s3); }
-  .hero-art > svg.burger-hero { width: 100%; height: auto; display: block; filter: drop-shadow(0 22px 20px rgba(12,36,28,.45)); }
+  /* hero */
+  header.hero { padding:var(--s8) 0 var(--s9); }
+  .hero-grid { display:grid; gap:var(--s7); grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); align-items:center; }
+  .hero-copy { display:grid; gap:var(--s4); justify-items:start; }
+  .hero .d1 em { font-style:normal; color:var(--red); display:block; }
+  .hero-cta { display:flex; gap:var(--s3); flex-wrap:wrap; }
+  .hero-shot { position:relative; }
+  .hero-shot img { width:100%; border-radius:var(--radius); border:var(--border) solid var(--ink); box-shadow:var(--lift) var(--lift) 0 var(--ink); }
+  .flag { position:absolute; left:-14px; top:-14px; background:var(--red); color:var(--cream); font-family:var(--display);
+    font-size:13px; text-transform:uppercase; letter-spacing:.02em; padding:9px 16px; border-radius:var(--pill);
+    border:var(--border) solid var(--ink); transform:rotate(-6deg); }
 
-  /* layers are visible by default; the animation only supplies a from-state */
-  .lyr { transform-box: fill-box; transform-origin: center; animation: drop .6s cubic-bezier(.2,.85,.3,1) both; }
-  .l1{animation-delay:.05s}.l2{animation-delay:.13s}.l3{animation-delay:.21s}.l4{animation-delay:.29s}
-  .l5{animation-delay:.37s}.l6{animation-delay:.45s}.l7{animation-delay:.53s}.l8{animation-delay:.61s}
-  .l9{animation-delay:.69s}.l10{animation-delay:.77s}
-  @keyframes drop { from { transform: translateY(-26px); } to { transform: none; } }
+  /* ticker */
+  .ticker { overflow:hidden; white-space:nowrap; border-top:var(--border) solid var(--ink); border-bottom:var(--border) solid var(--ink); }
+  .ticker-track { display:inline-flex; padding:var(--s3) 0; font-family:var(--display); font-size:16px; text-transform:uppercase; letter-spacing:-.01em; animation:slide 36s linear infinite; }
+  .ticker-track > span::after { content:"★"; padding:0 var(--s6); color:var(--orange); }
+  @keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-  .sticker {
-    position: absolute; right: -4%; top: 0; z-index: 3;
-    width: clamp(96px, 21%, 132px); aspect-ratio: 1; border-radius: 50%;
-    background: var(--butter); color: var(--ink); text-align: center;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-family: var(--display); font-size: 11px; line-height: 1.15; text-transform: uppercase;
-    transform: rotate(-12deg); border: var(--border) solid var(--ink); box-shadow: var(--lift) var(--lift) 0 var(--ink);
-  }
-  .sticker b { display: block; font-size: 26px; letter-spacing: -.03em; }
-  @media (max-width: 640px) { .sticker { display: none; } }
+  section { padding:var(--s9) 0; }
+  .sec-top { display:grid; gap:var(--s3); margin-bottom:var(--s7); }
+  .sec-top .row { display:flex; justify-content:space-between; align-items:end; gap:var(--s5); flex-wrap:wrap; }
 
-  /* ── ticker ── */
-  .ticker { overflow: hidden; white-space: nowrap; border-top: var(--border) solid var(--ink); border-bottom: var(--border) solid var(--ink); }
-  .ticker-track { display: inline-flex; padding: var(--s4) 0; font-family: var(--display); font-size: 17px; text-transform: uppercase; letter-spacing: -.01em; animation: slide 34s linear infinite; }
-  .ticker-track > span::after { content: "★"; padding: 0 var(--s6); color: var(--butter); }
-  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* menu cards */
+  .grid { display:grid; gap:var(--s5); grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
+  .item { overflow:hidden; display:grid; grid-template-rows:auto 1fr; transition:transform .25s ease, box-shadow .25s ease; }
+  .item:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--line); }
+  .item .shot { position:relative; aspect-ratio:4/3; background:var(--brown); overflow:hidden; border-bottom:var(--border) solid var(--line); }
+  .item .shot img { width:100%; height:100%; object-fit:cover; }
+  .item .no { position:absolute; top:10px; left:10px; width:34px; height:34px; border-radius:50%; background:var(--red); color:var(--cream);
+    font-family:var(--display); font-size:16px; display:grid; place-content:center; border:var(--border) solid var(--cream); }
+  .item .body { padding:var(--s4) var(--s4) var(--s5); display:grid; gap:var(--s2); align-content:start; }
+  .item .desc { font-size:14px; color:var(--mut); }
+  .prices { display:flex; gap:var(--s4); flex-wrap:wrap; margin-top:var(--s2); padding-top:var(--s3); border-top:var(--border) dashed var(--line); }
+  .prices div { display:grid; }
+  .prices dt, .prices b { font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); }
+  .prices strong { font-family:var(--display); font-size:21px; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
 
-  /* ── sections ── */
-  section { padding: var(--s9) 0; }
-  .sec-top { display: grid; gap: var(--s3); margin-bottom: var(--s7); }
-  .sec-top .row { display: flex; justify-content: space-between; align-items: end; gap: var(--s5); flex-wrap: wrap; }
+  /* price list blocks */
+  .cols { display:grid; gap:var(--s5); grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .list { padding:var(--s5); }
+  .list h3 { font-family:var(--display); font-size:22px; text-transform:uppercase; letter-spacing:-.02em; margin-bottom:var(--s3); }
+  .list li { display:flex; justify-content:space-between; gap:var(--s3); padding:7px 0; border-bottom:1px dashed rgba(122,101,82,.35); font-size:15px; }
+  .list li:last-child { border-bottom:0; }
+  .list li span { font-variant-numeric:tabular-nums; font-weight:800; white-space:nowrap; }
+  .list .note { font-size:12px; color:var(--mut); margin-top:var(--s3); }
 
-  /* ── menu ── */
-  .tabs { display: flex; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s6); }
-  .tab { padding: 10px 20px; border-radius: var(--pill); font-size: 15px; font-weight: 800; border: var(--border) solid var(--line); background: transparent; color: var(--fg); }
-  .tab:hover { background: var(--line); color: var(--cream); }
-  .tab[aria-current="true"] { background: var(--tomato); border-color: var(--line); color: var(--cream); }
+  /* deal band */
+  .deal { display:grid; gap:var(--s7); grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); align-items:center; }
+  .deal img { width:100%; border-radius:var(--radius); border:var(--border) solid var(--line); box-shadow:var(--lift) var(--lift) 0 var(--line); }
 
-  .grid { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-  .card { position: relative; padding: var(--s6) var(--s5) var(--s5); display: grid; gap: var(--s3); align-content: start; transition: transform .25s ease, box-shadow .25s ease; }
-  .card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--line); }
-  .card .art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 10px rgba(12,36,28,.28)); transition: transform .3s cubic-bezier(.2,.8,.3,1); }
-  .card:hover .art svg { transform: translateY(-6px) scale(1.04); }
-  .card .tag { position: absolute; top: calc(var(--border) * -1 - 13px); left: 18px; background: var(--butter); color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 14px; border-radius: var(--pill); border: var(--border) solid var(--line); }
-  .card .price { position: absolute; top: 12px; right: 12px; width: 62px; height: 62px; border-radius: 50%; background: var(--tomato); color: var(--cream); font-family: var(--display); font-size: 18px; display: grid; place-content: center; transform: rotate(10deg); border: var(--border) solid var(--line); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-  .card p { font-size: 15px; color: var(--mut); }
-  .card .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; padding-top: var(--s3); border-top: var(--border) dashed var(--line); }
-  .heat { display: inline-flex; gap: 4px; align-items: center; }
-  .heat i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); opacity: .22; }
-  .heat i.on { background: var(--tomato); opacity: 1; }
-  .heat span { font-size: 12px; font-weight: 800; margin-left: 6px; color: var(--mut); }
+  /* locations */
+  .locs { display:grid; gap:var(--s5); grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+  .loc { padding:var(--s5); display:grid; gap:var(--s2); align-content:start; }
+  .loc .meta { font-size:15px; color:var(--mut); }
+  .loc .status { display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--orange-ink); }
+  .loc .status::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--orange); }
 
-  /* ── anatomy ── */
-  .two-col { display: grid; gap: var(--s7); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; }
-  .anatomy-art svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
-  .anatomy-art .part { transition: transform .4s cubic-bezier(.2,.8,.3,1), opacity .3s ease; transform-box: fill-box; transform-origin: center; }
-  .anatomy-art.dimmed .part { opacity: .25; }
-  .anatomy-art.dimmed .part.active { opacity: 1; transform: translateX(16px); }
-  .parts li + li { border-top: var(--border) dashed var(--line); }
-  .parts button { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; color: inherit; padding: var(--s4) 0; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); }
-  .parts button:hover .d3, .parts button:focus-visible .d3 { color: var(--butter); }
-  .parts .note { font-size: 14px; color: var(--mut); text-align: right; max-width: 26ch; }
+  footer { padding:var(--s9) 0 var(--s6); }
+  .foot-cols { display:grid; gap:var(--s6); grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+  .foot-cols h4 { font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:var(--orange); margin-bottom:var(--s3); }
+  .foot-cols li { margin-bottom:var(--s2); }
+  .foot-cols a { font-size:15px; color:var(--mut); }
+  .foot-cols a:hover { color:var(--fg); }
+  .foot-legal { display:flex; justify-content:space-between; gap:var(--s4); flex-wrap:wrap; align-items:center; border-top:var(--border) solid var(--line); margin-top:var(--s7); padding-top:var(--s5); }
+  .foot-legal p { font-size:12px; color:var(--mut); max-width:56ch; }
 
-  /* ── steps ── */
-  .steps { display: grid; gap: var(--s6); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  .step { display: grid; gap: var(--s2); align-content: start; }
-  .step .n { width: 54px; height: 54px; border-radius: 50%; background: var(--tomato); color: var(--cream); font-family: var(--display); font-size: 23px; display: grid; place-content: center; border: var(--border) solid var(--line); box-shadow: var(--lift) var(--lift) 0 var(--line); margin-bottom: var(--s2); }
-  .step p { font-size: 15px; color: var(--mut); }
-
-  /* ── locations ── */
-  .locs { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-  .loc { padding: var(--s5); display: grid; gap: var(--s2); align-content: start; transition: transform .25s ease, box-shadow .25s ease; }
-  .loc:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--line); }
-  .loc .meta { font-size: 15px; color: var(--mut); }
-  .loc .status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--butter); }
-  .loc .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--butter); }
-  .loc .btn { margin-top: var(--s2); justify-self: start; }
-
-  /* ── duo + signup ── */
-  .duo { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .duo article { padding: var(--s6); display: grid; gap: var(--s3); align-content: start; }
-  .duo p { font-size: 15px; color: var(--mut); }
-  .duo .btn { justify-self: start; }
-  .signup { display: grid; gap: var(--s4); justify-items: center; text-align: center; }
-  .signup form { display: flex; gap: var(--s3); flex-wrap: wrap; justify-content: center; }
-  .signup input { font-family: var(--ui); font-size: 16px; color: var(--fg); background: transparent; border: var(--border) solid var(--line); border-radius: var(--pill); padding: 12px 22px; min-width: 270px; }
-  .signup input::placeholder { color: var(--mut); }
-  .fineprint { font-size: 13px; color: var(--mut); }
-
-  /* ── footer ── */
-  footer { padding: var(--s9) 0 var(--s6); }
-  .foot-cols { display: grid; gap: var(--s6); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-  .foot-cols h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--butter); margin-bottom: var(--s3); }
-  .foot-cols li { margin-bottom: var(--s2); }
-  .foot-cols a { font-size: 15px; color: var(--mut); }
-  .foot-cols a:hover { color: var(--fg); }
-  .foot-legal { display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; align-items: center; border-top: var(--border) solid var(--line); margin-top: var(--s7); padding-top: var(--s5); }
-  .foot-legal p { font-size: 13px; color: var(--mut); max-width: 52ch; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ticker-track, .lyr { animation: none !important; }
-    * { transition: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation:none; } * { transition:none !important; } }
 </style>
 </head>
 <body>
 
-<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-  <defs>
-    <linearGradient id="gBunTop" x1="0" y1="0" x2=".35" y2="1">
-      <stop offset="0" stop-color="#F8CE7C"/><stop offset=".55" stop-color="#DE9838"/><stop offset="1" stop-color="#B26415"/>
-    </linearGradient>
-    <linearGradient id="gBunBot" x1="0" y1="0" x2=".2" y2="1">
-      <stop offset="0" stop-color="#E4AD55"/><stop offset="1" stop-color="#9A5411"/>
-    </linearGradient>
-    <linearGradient id="gPatty" x1="0" y1="0" x2=".15" y2="1">
-      <stop offset="0" stop-color="#74472B"/><stop offset="1" stop-color="#20100A"/>
-    </linearGradient>
-    <linearGradient id="gVeg" x1="0" y1="0" x2=".15" y2="1">
-      <stop offset="0" stop-color="#6C7A32"/><stop offset="1" stop-color="#2C3512"/>
-    </linearGradient>
-    <linearGradient id="gChick" x1="0" y1="0" x2=".2" y2="1">
-      <stop offset="0" stop-color="#F0B65B"/><stop offset="1" stop-color="#B96A15"/>
-    </linearGradient>
-    <linearGradient id="gCheese" x1="0" y1="0" x2=".1" y2="1">
-      <stop offset="0" stop-color="#FFDC69"/><stop offset="1" stop-color="#E0870B"/>
-    </linearGradient>
-    <linearGradient id="gTom" x1="0" y1="0" x2=".1" y2="1">
-      <stop offset="0" stop-color="#FF6149"/><stop offset="1" stop-color="#AC2018"/>
-    </linearGradient>
-    <linearGradient id="gLet" x1="0" y1="0" x2=".2" y2="1">
-      <stop offset="0" stop-color="#9FDC57"/><stop offset="1" stop-color="#3A7418"/>
-    </linearGradient>
-    <linearGradient id="gBacon" x1="0" y1="0" x2=".3" y2="1">
-      <stop offset="0" stop-color="#E4633F"/><stop offset="1" stop-color="#85251A"/>
-    </linearGradient>
-    <linearGradient id="gAvo" x1="0" y1="0" x2=".2" y2="1">
-      <stop offset="0" stop-color="#BFD96B"/><stop offset="1" stop-color="#6E8F27"/>
-    </linearGradient>
-
-    <!-- reusable layer geometry, drawn from a 0,0 baseline, 280 wide -->
-    <path id="pBunBot" d="M0 0 H280 V17 Q280 37 252 37 H28 Q0 37 0 17 Z"/>
-    <rect id="pPatty" x="-14" y="0" width="308" height="33" rx="14"/>
-    <path id="pCheese" d="M-9 0 H289 L283 17 Q277 33 267 25 Q260 19 254 27 Q248 37 240 26 L233 17 H47 L40 26 Q32 37 26 27 Q20 19 13 25 Q3 33 -3 17 Z"/>
-    <path id="pLettuce" d="M-6 12 Q14 -8 34 10 Q54 -10 74 10 Q94 -10 114 10 Q134 -10 154 10 Q174 -10 194 10 Q214 -10 234 10 Q254 -10 274 10 Q292 -4 288 14 Q290 26 278 27 H2 Q-10 26 -6 12 Z"/>
-    <rect id="pTomato" x="8" y="0" width="264" height="19" rx="9.5"/>
-    <path id="pBacon" d="M4 0 Q42 -9 80 0 Q118 9 156 0 Q194 -9 232 0 Q258 6 274 1 L274 15 Q252 21 232 15 Q194 6 156 15 Q118 24 80 15 Q42 6 4 15 Z"/>
-    <path id="pBunTop" d="M0 0 Q-5 -92 140 -96 Q285 -92 280 0 Z"/>
-    <path id="pFillet" d="M-4 0 Q-16 -18 6 -26 Q40 -40 92 -34 Q140 -44 190 -34 Q244 -42 274 -26 Q296 -16 284 0 Q286 22 262 26 H18 Q-6 22 -4 0 Z"/>
-    <ellipse id="pAvo" cx="140" cy="9" rx="120" ry="10"/>
-  </defs>
-
-  <!-- ============ card burgers ============ -->
-  <symbol id="b-double" viewBox="-10 -52 320 308">
-    <ellipse cx="150" cy="238" rx="118" ry="10" fill="#000" opacity=".45"/>
-    <g transform="translate(10,196)"><use href="#pBunBot" fill="url(#gBunBot)"/></g>
-    <g transform="translate(10,163)"><use href="#pPatty" fill="url(#gPatty)"/><ellipse cx="90" cy="12" rx="16" ry="3.6" fill="#120806" opacity=".5"/><ellipse cx="196" cy="14" rx="12" ry="3" fill="#120806" opacity=".5"/></g>
-    <g transform="translate(10,146)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-    <g transform="translate(10,113)"><use href="#pPatty" fill="url(#gPatty)"/><ellipse cx="120" cy="13" rx="18" ry="3.8" fill="#120806" opacity=".5"/></g>
-    <g transform="translate(10,96)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-    <g transform="translate(10,76)"><use href="#pTomato" fill="url(#gTom)"/><path d="M28 9 H252" stroke="#8C1810" stroke-width="3" stroke-linecap="round" opacity=".45"/></g>
-    <g transform="translate(10,52)"><use href="#pLettuce" fill="url(#gLet)"/></g>
-    <g transform="translate(10,58)">
-      <use href="#pBunTop" fill="url(#gBunTop)"/>
-      <ellipse cx="92" cy="-56" rx="42" ry="15" fill="#fff" opacity=".16" transform="rotate(-22 92 -56)"/>
-      <ellipse cx="96" cy="-26" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(-16 96 -26)"/>
-      <ellipse cx="150" cy="-58" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(6 150 -58)"/>
-      <ellipse cx="204" cy="-30" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(24 204 -30)"/>
-      <ellipse cx="146" cy="-18" rx="8" ry="4.2" fill="#FFE6BC"/>
-      <ellipse cx="222" cy="-62" rx="8" ry="4.2" fill="#FFE6BC" transform="rotate(18 222 -62)"/>
-    </g>
-  </symbol>
-
-  <symbol id="b-triple" viewBox="-10 -52 320 308">
-    <ellipse cx="150" cy="240" rx="120" ry="10" fill="#000" opacity=".45"/>
-    <g transform="translate(10,200)"><use href="#pBunBot" fill="url(#gBunBot)"/></g>
-    <g transform="translate(10,170)"><use href="#pPatty" fill="url(#gPatty)"/><ellipse cx="100" cy="13" rx="16" ry="3.4" fill="#120806" opacity=".5"/></g>
-    <g transform="translate(10,155)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-    <g transform="translate(10,125)"><use href="#pPatty" fill="url(#gPatty)"/><ellipse cx="180" cy="13" rx="15" ry="3.4" fill="#120806" opacity=".5"/></g>
-    <g transform="translate(10,110)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-    <g transform="translate(10,80)"><use href="#pPatty" fill="url(#gPatty)"/><ellipse cx="120" cy="13" rx="17" ry="3.6" fill="#120806" opacity=".5"/></g>
-    <g transform="translate(10,64)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-    <g transform="translate(10,50)"><use href="#pBacon" fill="url(#gBacon)"/><path d="M20 7 Q70 -2 120 7 Q170 16 220 7" stroke="#F6C9AE" stroke-width="2.6" fill="none" opacity=".5" stroke-linecap="round"/></g>
-    <g transform="translate(10,50)">
-      <use href="#pBunTop" fill="url(#gBunTop)"/>
-      <ellipse cx="92" cy="-56" rx="42" ry="15" fill="#fff" opacity=".16" transform="rotate(-22 92 -56)"/>
-      <ellipse cx="100" cy="-28" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(-16 100 -28)"/>
-      <ellipse cx="156" cy="-60" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(6 156 -60)"/>
-      <ellipse cx="208" cy="-32" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(24 208 -32)"/>
-      <ellipse cx="140" cy="-20" rx="8" ry="4.2" fill="#FFE6BC"/>
-    </g>
-  </symbol>
-
-  <symbol id="b-chicken" viewBox="-10 -52 320 308">
-    <ellipse cx="150" cy="238" rx="116" ry="10" fill="#000" opacity=".45"/>
-    <g transform="translate(10,196)"><use href="#pBunBot" fill="url(#gBunBot)"/></g>
-    <g transform="translate(10,168)">
-      <use href="#pFillet" fill="url(#gChick)"/>
-      <ellipse cx="80" cy="-8" rx="20" ry="6" fill="#FFD9A0" opacity=".45"/>
-      <ellipse cx="180" cy="-14" rx="26" ry="6" fill="#FFD9A0" opacity=".35"/>
-      <ellipse cx="238" cy="-4" rx="16" ry="5" fill="#8F4E0C" opacity=".4"/>
-    </g>
-    <g transform="translate(10,128)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-    <g transform="translate(10,106)"><use href="#pTomato" fill="url(#gTom)"/><path d="M30 9 H250" stroke="#8C1810" stroke-width="3" stroke-linecap="round" opacity=".45"/></g>
-    <g transform="translate(10,78)"><use href="#pLettuce" fill="url(#gLet)"/></g>
-    <g transform="translate(10,84)">
-      <use href="#pBunTop" fill="url(#gBunTop)"/>
-      <ellipse cx="92" cy="-56" rx="42" ry="15" fill="#fff" opacity=".16" transform="rotate(-22 92 -56)"/>
-      <ellipse cx="104" cy="-30" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(-14 104 -30)"/>
-      <ellipse cx="162" cy="-58" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(8 162 -58)"/>
-      <ellipse cx="206" cy="-28" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(22 206 -28)"/>
-    </g>
-  </symbol>
-
-  <symbol id="b-veg" viewBox="-10 -52 320 308">
-    <ellipse cx="150" cy="238" rx="114" ry="10" fill="#000" opacity=".45"/>
-    <g transform="translate(10,196)"><use href="#pBunBot" fill="url(#gBunBot)"/></g>
-    <g transform="translate(10,163)">
-      <use href="#pPatty" fill="url(#gVeg)"/>
-      <circle cx="70" cy="14" r="4" fill="#D9C86A" opacity=".7"/>
-      <circle cx="140" cy="10" r="3.4" fill="#D9C86A" opacity=".7"/>
-      <circle cx="210" cy="16" r="4.2" fill="#D9C86A" opacity=".7"/>
-      <circle cx="176" cy="20" r="2.8" fill="#D9C86A" opacity=".6"/>
-    </g>
-    <g transform="translate(10,142)"><use href="#pAvo" fill="url(#gAvo)"/></g>
-    <g transform="translate(10,118)"><use href="#pTomato" fill="url(#gTom)"/><path d="M30 9 H250" stroke="#8C1810" stroke-width="3" stroke-linecap="round" opacity=".45"/></g>
-    <g transform="translate(10,90)"><use href="#pLettuce" fill="url(#gLet)"/></g>
-    <g transform="translate(10,96)">
-      <use href="#pBunTop" fill="url(#gBunTop)"/>
-      <ellipse cx="92" cy="-56" rx="42" ry="15" fill="#fff" opacity=".16" transform="rotate(-22 92 -56)"/>
-      <ellipse cx="98" cy="-28" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(-16 98 -28)"/>
-      <ellipse cx="158" cy="-58" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(6 158 -58)"/>
-      <ellipse cx="210" cy="-30" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(24 210 -30)"/>
-    </g>
-  </symbol>
-</svg>
-
 <nav class="bar on-cream">
   <div class="wrap">
-    <span class="logo">Jumbo King<small>The one. The only.</small></span>
+    <a class="brand" href="#top">
+      <img src="assets/img/logo.png" alt="Jumbo King Burger">
+      <span>Jumbo King<br>Burger<small>The one. The only.</small></span>
+    </a>
     <div class="navlinks">
-      <a href="#menu">Menu</a>
-      <a href="#inside">What's inside</a>
-      <a href="#deal">Deals</a>
-      <a href="#locations">Find us</a>
-      <a href="#rewards">Rewards</a>
-    </div>
-    <div class="navcta">
-      <a class="btn quiet" href="#locations">Find us</a>
-      <a class="btn" href="#menu">Order now</a>
+      <a href="#burgers">Burgers</a>
+      <a href="#sides">Sides</a>
+      <a href="#deals">Deals</a>
+      <a href="#breakfast">Breakfast</a>
+      <a href="#find">Find us</a>
     </div>
   </div>
 </nav>
 
-<header class="hero on-cream">
-  <div class="wrap">
-    <span class="eyebrow">Grilled the moment you order</span>
-    <h1 class="d1">Hot, stacked<span class="row2">and ready</span></h1>
-    <p class="lede">Melted cheese, crispy edges and a bun that holds together right to the last bite. Come hungry.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
-      <a class="btn" href="#menu">See the menu</a>
-      <a class="btn quiet" href="#locations">Find your nearest</a>
+<header class="hero on-cream" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Flame-grilled</span>
+      <h1 class="d1">Bigger. Bolder.<em>Better.</em></h1>
+      <p class="lede">Nine signature burgers and sandwiches, flame-grilled to order. Add fries and a fountain drink to any of them for $3.79.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#burgers">See the menu</a>
+        <a class="btn quiet" href="#find">Find us</a>
+      </div>
     </div>
-    <div class="hero-art">
-      <div class="sticker"><span>from</span><b>$8.75</b><span>every day</span></div>
-      <svg class="burger-hero" viewBox="0 0 520 470" role="img" aria-label="Illustrated double burger with bacon, cheese, tomato and lettuce">
-          <ellipse cx="260" cy="452" rx="196" ry="16" fill="#000" opacity=".5"/>
-
-          <g class="lyr l1">
-            <path d="M85 404 H435 V424 Q435 448 398 448 H122 Q85 448 85 424 Z" fill="url(#gBunBot)"/>
-            <path d="M85 404 H435 V415 H85 Z" fill="#fff" opacity=".12"/>
-          </g>
-          <g class="lyr l2">
-            <rect x="72" y="364" width="376" height="42" rx="17" fill="url(#gPatty)"/>
-            <ellipse cx="150" cy="378" rx="15" ry="4" fill="#150A05" opacity=".55"/>
-            <ellipse cx="268" cy="374" rx="19" ry="4.5" fill="#150A05" opacity=".55"/>
-            <ellipse cx="372" cy="379" rx="13" ry="3.6" fill="#150A05" opacity=".55"/>
-          </g>
-          <g class="lyr l3">
-            <path d="M80 342 H440 L432 364 Q424 388 408 375 Q398 366 390 379 Q382 393 370 377 L360 364 H160 L150 377 Q140 393 132 379 Q124 366 114 375 Q98 388 88 364 Z" fill="url(#gCheese)"/>
-            <path d="M80 342 H440 L437 352 H83 Z" fill="#fff" opacity=".16"/>
-          </g>
-          <g class="lyr l4">
-            <path d="M92 326 Q140 314 188 326 Q236 338 284 326 Q332 314 380 326 Q412 334 430 327 L430 345 Q404 353 380 345 Q332 333 284 345 Q236 357 188 345 Q140 333 92 345 Z" fill="url(#gBacon)"/>
-            <path d="M100 334 Q150 322 198 334 Q246 346 294 334 Q342 322 390 334" stroke="#F6C9AE" stroke-width="3.5" fill="none" opacity=".5" stroke-linecap="round"/>
-          </g>
-          <g class="lyr l5">
-            <rect x="72" y="286" width="376" height="42" rx="17" fill="url(#gPatty)"/>
-            <ellipse cx="176" cy="300" rx="17" ry="4.2" fill="#150A05" opacity=".55"/>
-            <ellipse cx="300" cy="297" rx="14" ry="3.8" fill="#150A05" opacity=".55"/>
-          </g>
-          <g class="lyr l6">
-            <path d="M80 262 H440 L432 284 Q424 308 408 295 Q398 286 390 299 Q382 313 370 297 L360 284 H160 L150 297 Q140 313 132 299 Q124 286 114 295 Q98 308 88 284 Z" fill="url(#gCheese)"/>
-            <path d="M80 262 H440 L437 272 H83 Z" fill="#fff" opacity=".16"/>
-          </g>
-          <g class="lyr l7">
-            <rect x="104" y="250" width="312" height="13" rx="6.5" fill="#F7E9F3" opacity=".92"/>
-            <rect x="132" y="253" width="256" height="4" rx="2" fill="#C9A9C4" opacity=".7"/>
-          </g>
-          <g class="lyr l8">
-            <rect x="96" y="226" width="328" height="25" rx="12.5" fill="url(#gTom)"/>
-            <path d="M118 238 H402" stroke="#8E1A13" stroke-width="4" stroke-linecap="round" opacity=".45"/>
-          </g>
-          <g class="lyr l9">
-            <path d="M76 214 Q100 186 124 212 Q148 184 172 212 Q196 184 220 212 Q244 184 268 212 Q292 184 316 212 Q340 184 364 212 Q388 184 412 212 Q438 190 444 214 Q450 230 436 232 H84 Q70 230 76 214 Z" fill="url(#gLet)"/>
-            <path d="M78 218 Q260 236 442 218 L442 231 H78 Z" fill="#2F5E13" opacity=".45"/>
-          </g>
-          <g class="lyr l10">
-            <path d="M84 212 Q78 86 260 80 Q442 86 436 212 Z" fill="url(#gBunTop)"/>
-            <ellipse cx="182" cy="138" rx="66" ry="25" fill="#fff" opacity=".18" transform="rotate(-24 182 138)"/>
-            <ellipse cx="188" cy="166" rx="13" ry="7" fill="#FFE6BC" transform="rotate(-18 188 166)"/>
-            <ellipse cx="262" cy="128" rx="13" ry="7" fill="#FFE6BC" transform="rotate(6 262 128)"/>
-            <ellipse cx="330" cy="160" rx="13" ry="7" fill="#FFE6BC" transform="rotate(26 330 160)"/>
-            <ellipse cx="140" cy="192" rx="12" ry="6.4" fill="#FFE6BC" transform="rotate(-34 140 192)"/>
-            <ellipse cx="250" cy="186" rx="12" ry="6.4" fill="#FFE6BC" transform="rotate(-3 250 186)"/>
-            <ellipse cx="376" cy="194" rx="11" ry="6" fill="#FFE6BC" transform="rotate(32 376 194)"/>
-            <ellipse cx="312" cy="98" rx="11" ry="6" fill="#FFE6BC" transform="rotate(14 312 98)"/>
-          </g>
-        </svg>
+    <div class="hero-shot">
+      <span class="flag">Crispy Chicken · $6.99</span>
+      <img src="assets/img/hero-crispy-chicken.jpg" alt="Crispy chicken sandwich on a potato bun with lettuce, tomato and mayonnaise" width="1100" height="1246">
     </div>
   </div>
 </header>
 
-<div class="ticker on-green">
+<div class="ticker on-ink">
   <div class="ticker-track">
-    <span>2 for $12 every Tuesday</span><span>Free fries over $15</span><span>Open till 2am Thursday to Saturday</span><span>Rewards members skip the queue</span>
-    <span>2 for $12 every Tuesday</span><span>Free fries over $15</span><span>Open till 2am Thursday to Saturday</span><span>Rewards members skip the queue</span>
+    <span>Make it a value meal — add fries &amp; a fountain drink $3.79</span><span>Add bacon and cheese +$2.00</span><span>Daily deals from $1.99</span><span>We cater</span>
+    <span>Make it a value meal — add fries &amp; a fountain drink $3.79</span><span>Add bacon and cheese +$2.00</span><span>Daily deals from $1.99</span><span>We cater</span>
   </div>
 </div>
 
-<section id="menu" class="on-cream">
+<section id="burgers" class="on-cream">
   <div class="wrap">
     <div class="sec-top">
       <div class="row">
         <div>
-          <span class="eyebrow">Fresh off the grill</span>
-          <h2 class="d2">The good stuff</h2>
+          <span class="eyebrow">Signature burgers &amp; sandwiches</span>
+          <h2 class="d2">The line-up</h2>
         </div>
-        <a class="btn quiet" href="#menu">See the full menu</a>
+        <p class="lede" style="max-width:34ch">Prices shown as single, then as a value meal with fries and a fountain drink.</p>
       </div>
-    </div>
-
-    <div class="tabs">
-      <a class="tab" href="#menu" aria-current="true">All</a>
-      <a class="tab" href="#menu">Beef</a>
-      <a class="tab" href="#menu">Chicken</a>
-      <a class="tab" href="#menu">Meat free</a>
-      <a class="tab" href="#menu">Sides</a>
     </div>
 
     <div class="grid">
-      <article class="card panel">
-        <span class="tag">Most loved</span>
-        <span class="price">$9.50</span>
-        <div class="art"><svg viewBox="0 0 320 308" role="img" aria-label="Double cheeseburger"><use href="#b-double"/></svg></div>
-        <h3 class="d3">The Double</h3>
-        <p>Two juicy patties with the cheese melted right over the top, pickles and king sauce.</p>
-        <div class="foot">
-          <span class="heat"><i class="on"></i><i></i><i></i><span>Mild</span></span>
-          <a class="btn" href="#menu">Add</a>
+      <article class="item panel">
+        <div class="shot"><span class="no">1</span><img src="assets/img/classic-deluxe.jpg" alt="Jumbo King Burger" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Jumbo King Burger</h3>
+          <p class="desc">Sesame bun, mayonnaise, shredded lettuce, tomato, onions, pickle, ketchup and a 5.3 oz flame-grilled patty.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$7.99</strong></div>
+            <div><b>Meal</b><strong>$10.99</strong></div>
+          </div>
         </div>
       </article>
 
-      <article class="card panel">
-        <span class="tag">Big appetite</span>
-        <span class="price">$13.25</span>
-        <div class="art"><svg viewBox="0 0 320 308" role="img" aria-label="Triple stacked burger with bacon"><use href="#b-triple"/></svg></div>
-        <h3 class="d3">The Triple</h3>
-        <p>Three patties, double cheese and thick-cut bacon. Our biggest, and worth it.</p>
-        <div class="foot">
-          <span class="heat"><i class="on"></i><i></i><i></i><span>Mild</span></span>
-          <a class="btn" href="#menu">Add</a>
+      <article class="item panel">
+        <div class="shot"><span class="no">2</span><img src="assets/img/double-deluxe.jpg" alt="Jumbo King Double" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Jumbo King Double</h3>
+          <p class="desc">Sesame bun, mayonnaise, shredded lettuce, tomato, onion, pickle, ketchup and two 5.3 oz flame-grilled patties.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$9.99</strong></div>
+            <div><b>Meal</b><strong>$12.99</strong></div>
+          </div>
         </div>
       </article>
 
-      <article class="card panel">
-        <span class="tag">Bit of a kick</span>
-        <span class="price">$10.75</span>
-        <div class="art"><svg viewBox="0 0 320 308" role="img" aria-label="Crispy chicken burger"><use href="#b-chicken"/></svg></div>
-        <h3 class="d3">The Heat</h3>
-        <p>Crispy buttermilk chicken with hot honey, cool dill slaw and a kick of cayenne.</p>
-        <div class="foot">
-          <span class="heat"><i class="on"></i><i class="on"></i><i class="on"></i><span>Hot</span></span>
-          <a class="btn" href="#menu">Add</a>
+      <article class="item panel">
+        <div class="shot"><span class="no">3</span><img src="assets/img/deluxe-bacon.jpg" alt="Jumbo Loaded King" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Jumbo Loaded King</h3>
+          <p class="desc">Sesame bun, mayonnaise, shredded lettuce, tomato, onions, pickle, ketchup, a 5.3 oz patty, bacon and cheese.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$9.99</strong></div>
+            <div><b>Meal</b><strong>$12.99</strong></div>
+          </div>
         </div>
       </article>
 
-      <article class="card panel">
-        <span class="tag">Meat free</span>
-        <span class="price">$8.75</span>
-        <div class="art"><svg viewBox="0 0 320 308" role="img" aria-label="Vegetable burger with avocado"><use href="#b-veg"/></svg></div>
-        <h3 class="d3">The Green</h3>
-        <p>Chargrilled black bean patty with creamy avocado, sweet tomato jam and herb aioli.</p>
-        <div class="foot">
-          <span class="heat"><i class="on"></i><i class="on"></i><i></i><span>Medium</span></span>
-          <a class="btn" href="#menu">Add</a>
+      <article class="item panel">
+        <div class="shot"><span class="no">4</span><img src="assets/img/burger-classic.jpg" alt="Jumbo King Jr." loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Jumbo King Jr.</h3>
+          <p class="desc">Sesame bun, a 2 oz flame-grilled patty, pickle and ketchup.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$3.99</strong></div>
+            <div><b>Meal</b><strong>$8.99</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item panel">
+        <div class="shot"><span class="no">5</span><img src="assets/img/grilled-chicken.jpg" alt="Grilled Chicken sandwich" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Grilled Chicken</h3>
+          <p class="desc">Potato bun, grilled chicken breast, mayonnaise, lettuce and tomato.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$6.99</strong></div>
+            <div><b>Meal</b><strong>$10.99</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item panel">
+        <div class="shot"><span class="no">6</span><img src="assets/img/hero-crispy-chicken.jpg" alt="Crispy Chicken sandwich" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Crispy Chicken</h3>
+          <p class="desc">Potato bun, crispy chicken fillet, mayonnaise, shredded lettuce and tomato.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$6.99</strong></div>
+            <div><b>Meal</b><strong>$10.99</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item panel">
+        <div class="shot"><span class="no">7</span><img src="assets/img/spicy-chicken.jpg" alt="Spicy Chicken sandwich" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Spicy Chicken</h3>
+          <p class="desc">Potato bun, hot spicy sauce, lettuce, tomato and a 4.2 oz crispy chicken fillet.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$6.99</strong></div>
+            <div><b>Meal</b><strong>$10.99</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item panel">
+        <div class="shot"><span class="no">8</span><img src="assets/img/chicken-wrap.jpg" alt="Chicken Wrap Sandwich" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Chicken Wrap Sandwich</h3>
+          <p class="desc">Large tortilla, chopped crispy chicken, shredded lettuce, two slices of tomato and ranch dressing.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$6.99</strong></div>
+            <div><b>Meal</b><strong>$10.99</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item panel">
+        <div class="shot"><span class="no">9</span><img src="assets/img/fish-sandwich.jpg" alt="Fish Sandwich" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Fish Sandwich</h3>
+          <p class="desc">Potato bun, tartar sauce, lettuce and a crispy fish fillet.</p>
+          <div class="prices">
+            <div><b>Single</b><strong>$6.29</strong></div>
+            <div><b>Meal</b><strong>$9.99</strong></div>
+          </div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="inside" class="on-green">
+<section id="deals" class="on-red">
+  <div class="wrap deal">
+    <div>
+      <span class="eyebrow">Add-on</span>
+      <h2 class="d2">Bacon and cheese<br>on anything, $2.00</h2>
+      <p class="lede" style="color:var(--mut); margin-top:var(--s4)">Sesame bun, bacon, ketchup, cheese and two 5.3 oz flame-grilled patties. Add it to any signature burger or sandwich on the menu.</p>
+      <div class="hero-cta" style="margin-top:var(--s5)">
+        <a class="btn" href="#burgers">Back to the burgers</a>
+      </div>
+    </div>
+    <img src="assets/img/bacon-double-cheese.jpg" alt="Double burger with bacon, cheese and ketchup on a sesame bun" loading="lazy">
+  </div>
+</section>
+
+<section id="sides" class="on-cream">
   <div class="wrap">
     <div class="sec-top">
-      <span class="eyebrow">Have a look inside</span>
-      <h2 class="d2">Every layer</h2>
+      <span class="eyebrow">Sides</span>
+      <h2 class="d2">On the side</h2>
     </div>
 
-    <div class="two-col">
-      <div class="anatomy-art" id="anatomyArt">
-        <svg viewBox="-10 -16 320 310" role="img" aria-label="Exploded view of a burger showing each layer">
-          <g class="part" data-part="bun-top" transform="translate(10,86)">
-            <use href="#pBunTop" fill="url(#gBunTop)"/>
-            <ellipse cx="92" cy="-56" rx="42" ry="15" fill="#fff" opacity=".16" transform="rotate(-22 92 -56)"/>
-            <ellipse cx="100" cy="-28" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(-16 100 -28)"/>
-            <ellipse cx="158" cy="-58" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(6 158 -58)"/>
-            <ellipse cx="208" cy="-30" rx="9" ry="4.6" fill="#FFE6BC" transform="rotate(24 208 -30)"/>
-          </g>
-          <g class="part" data-part="lettuce" transform="translate(10,104)"><use href="#pLettuce" fill="url(#gLet)"/></g>
-          <g class="part" data-part="tomato" transform="translate(10,142)"><use href="#pTomato" fill="url(#gTom)"/><path d="M30 9 H250" stroke="#8C1810" stroke-width="3" stroke-linecap="round" opacity=".45"/></g>
-          <g class="part" data-part="cheese" transform="translate(10,172)"><use href="#pCheese" fill="url(#gCheese)"/></g>
-          <g class="part" data-part="patty" transform="translate(10,206)"><use href="#pPatty" fill="url(#gPatty)"/><ellipse cx="110" cy="13" rx="18" ry="3.8" fill="#120806" opacity=".5"/><ellipse cx="210" cy="16" rx="13" ry="3.2" fill="#120806" opacity=".5"/></g>
-          <g class="part" data-part="bun-bot" transform="translate(10,250)"><use href="#pBunBot" fill="url(#gBunBot)"/></g>
-        </svg>
-      </div>
+    <div class="grid" style="margin-bottom:var(--s7)">
+      <article class="item panel">
+        <div class="shot"><img src="assets/img/fries.jpg" alt="French fries" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Fries &amp; Onion Rings</h3>
+          <p class="desc">Crispy golden french fries.</p>
+          <div class="prices">
+            <div><b>Small</b><strong>$2.29</strong></div>
+            <div><b>Medium</b><strong>$3.49</strong></div>
+            <div><b>Large</b><strong>$3.99</strong></div>
+          </div>
+        </div>
+      </article>
 
-      <ul class="parts" id="partsList">
-        <li><button type="button" data-target="bun-top"><span class="d3">Sesame top</span><span class="note">Buttered and toasted on the grill before it goes on</span></button></li>
-        <li><button type="button" data-target="lettuce"><span class="d3">Crisp lettuce</span><span class="note">Shredded fresh and kept cold until your order</span></button></li>
-        <li><button type="button" data-target="tomato"><span class="d3">Ripe tomato</span><span class="note">Cut thick so you actually taste it</span></button></li>
-        <li><button type="button" data-target="cheese"><span class="d3">Melted cheese</span><span class="note">Laid on while the patty is still on the heat</span></button></li>
-        <li><button type="button" data-target="patty"><span class="d3">The patty</span><span class="note">Ground fresh each morning, grilled to order</span></button></li>
-        <li><button type="button" data-target="bun-bot"><span class="d3">Toasted base</span><span class="note">Sturdy enough to hold everything above it</span></button></li>
-      </ul>
+      <article class="item panel">
+        <div class="shot"><img src="assets/img/dino-nuggets.jpg" alt="Four piece dino nuggets" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Nuggets</h3>
+          <p class="desc">Four piece dino nuggets, golden and crisp.</p>
+          <div class="prices">
+            <div><b>4 pc</b><strong>$1.99</strong></div>
+            <div><b>10 pc</b><strong>$4.99</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item panel">
+        <div class="shot"><img src="assets/img/mozzarella-sticks.jpg" alt="Mozzarella planks" loading="lazy"></div>
+        <div class="body">
+          <h3 class="d3">Mozzarella Planks</h3>
+          <p class="desc">Breaded mozzarella planks, fried until the cheese pulls.</p>
+          <div class="prices">
+            <div><b>Ask in store</b><strong>—</strong></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="cols">
+      <div class="list panel">
+        <h3>Tossed Wings</h3>
+        <ul>
+          <li>Boneless 8 pc <span>$5.99</span></li>
+          <li>Bone-in 5 pc <span>$6.79</span></li>
+        </ul>
+        <p class="note">Sauces: BBQ, Buffalo, Nashville Hot, Honey Mustard.</p>
+      </div>
+      <div class="list panel">
+        <h3>Daily Deals</h3>
+        <ul>
+          <li>Hamburger <span>$1.99</span></li>
+          <li>Cheeseburger <span>$2.29</span></li>
+          <li>Bacon Cheeseburger <span>$2.49</span></li>
+          <li>Crispy Jr. <span>$2.49</span></li>
+          <li>Spicy Crispy Jr. <span>$2.49</span></li>
+          <li>Hot Dog <span>$1.99</span></li>
+        </ul>
+      </div>
+      <div class="list panel">
+        <h3>Kids Meals</h3>
+        <ul>
+          <li>Hamburger <span>$4.49</span></li>
+          <li>Cheeseburger <span>$4.99</span></li>
+          <li>Mac &amp; Cheese <span>$4.99</span></li>
+          <li>Chicken Nuggets 4 pc <span>$4.99</span></li>
+        </ul>
+        <p class="note">Choice of apple juice, orange juice or milk.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="deal" class="on-tomato">
-  <div class="wrap two-col">
-    <div>
-      <span class="eyebrow">Feeds four</span>
-      <h2 class="d2">Bring everyone</h2>
-      <p class="lede" style="margin-top:var(--s4)">Four burgers, two big fries and four drinks. One box, one price. Sorted.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s5)">
-        <a class="btn" href="#menu">Get the box — $34</a>
-        <a class="btn quiet" href="#deal">See all deals</a>
+<section id="breakfast" class="on-ink">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="eyebrow">Served in the morning</span>
+      <h2 class="d2">Breakfast</h2>
+    </div>
+    <div class="cols">
+      <div class="list panel">
+        <h3>Breakfast</h3>
+        <ul>
+          <li>Croissant Sausage Egg &amp; Cheese <span>$2.49 · $7.99</span></li>
+          <li>Croissant Bacon Egg &amp; Cheese or Ham <span>$3.49 · $7.99</span></li>
+          <li>Biscuit Sausage Egg &amp; Cheese <span>$3.49 · $7.99</span></li>
+          <li>Biscuit Bacon Egg &amp; Cheese or Ham <span>$3.49 · $7.99</span></li>
+          <li>Breakfast Burrito <span>$5.49 · $7.99</span></li>
+          <li>Pancakes (Sausage, Bacon or Ham) <span>$4.99 · $7.99</span></li>
+        </ul>
+        <p class="note">Shown as single, then as a meal.</p>
+      </div>
+      <div class="list panel">
+        <h3>Breakfast Value</h3>
+        <ul>
+          <li>Hash Browns <span>$1.99</span></li>
+          <li>Cinnamon Roll <span>$2.49</span></li>
+          <li>Plain Pancakes <span>$1.99</span></li>
+          <li>Croissant Egg &amp; Cheese <span>$2.49</span></li>
+          <li>Biscuit Egg &amp; Cheese <span>$2.49</span></li>
+        </ul>
+      </div>
+      <div class="list panel">
+        <h3>Desserts &amp; Sweets</h3>
+        <ul>
+          <li>Cone / Cup <span>$1.99</span></li>
+          <li>Sundae <span>$2.99</span></li>
+          <li>Cookie <span>$1.00</span></li>
+          <li>Cinnamon Roll 1 pc <span>$2.49</span></li>
+          <li>Cinnamon Roll 2 pc <span>$3.99</span></li>
+        </ul>
+        <p class="note">Sundae flavours: strawberry, chocolate, KitKat, Oreo.</p>
       </div>
     </div>
-    <div class="art"><svg viewBox="0 0 320 308" role="img" aria-label="Triple stacked burger" style="width:100%;max-width:300px;display:block;margin:0 auto;filter:drop-shadow(0 18px 16px rgba(0,0,0,.3))"><use href="#b-triple"/></svg></div>
   </div>
 </section>
 
 <section class="on-cream">
   <div class="wrap">
     <div class="sec-top">
-      <span class="eyebrow">Fresh off the grill</span>
-      <h2 class="d2">How it gets to you</h2>
+      <span class="eyebrow">To drink</span>
+      <h2 class="d2">Beverages</h2>
     </div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3 class="d3">Ground fresh</h3><p>Beef ground every morning, never the day before.</p></div>
-      <div class="step"><span class="n">2</span><h3 class="d3">On the grill</h3><p>We grill it when you order it, so the edges go crispy.</p></div>
-      <div class="step"><span class="n">3</span><h3 class="d3">Buttered bun</h3><p>Toasted face-down until it's golden right to the edge.</p></div>
-      <div class="step"><span class="n">4</span><h3 class="d3">Straight to you</h3><p>Wrapped and in your hands within five minutes.</p></div>
+    <div class="cols">
+      <div class="list panel">
+        <h3>Fountain &amp; Slush</h3>
+        <ul>
+          <li>Fountain Drink <span>$2.99 · $3.49 · $3.99</span></li>
+          <li>Slushie <span>$1.99 · $2.49 · $2.99</span></li>
+        </ul>
+        <p class="note">Small · medium · large.</p>
+      </div>
+      <div class="list panel">
+        <h3>Coffee &amp; Shakes</h3>
+        <ul>
+          <li>Iced Coffee <span>$1.99 · $2.29 · $2.49</span></li>
+          <li>Ice Cream Shakes <span>$3.99 · $4.49 · $4.99</span></li>
+          <li>Hot Coffee / Tea <span>$1.29 · $1.99 · $2.29</span></li>
+        </ul>
+        <p class="note">Iced coffee: plain, mocha, vanilla. Shakes: vanilla, chocolate, strawberry, Oreo, KitKat.</p>
+      </div>
+      <div class="list panel">
+        <h3>Other</h3>
+        <ul>
+          <li>Orange Juice <span>$2.49</span></li>
+          <li>Apple Juice <span>$1.99</span></li>
+          <li>Bottled Water <span>$1.99</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="locations" class="on-green">
+<section id="find" class="on-cream" style="padding-top:0">
   <div class="wrap">
     <div class="sec-top">
       <div class="row">
         <div>
           <span class="eyebrow">Come see us</span>
-          <h2 class="d2">Find your nearest</h2>
+          <h2 class="d2">Find us</h2>
         </div>
-        <a class="btn quiet" href="#locations">All locations</a>
+        <a class="btn quiet" href="#find">All locations</a>
       </div>
     </div>
     <div class="locs">
       <article class="loc panel">
         <span class="status">Open now</span>
-        <h3 class="d3">Downtown</h3>
+        <h3 class="d3">Location one</h3>
         <p class="meta">Street address here<br>City, ST 00000</p>
-        <p class="meta">11:00 — 02:00</p>
-        <a class="btn quiet" href="#locations">Get directions</a>
+        <p class="meta">Hours here</p>
       </article>
       <article class="loc panel">
         <span class="status">Open now</span>
-        <h3 class="d3">Riverside</h3>
+        <h3 class="d3">Location two</h3>
         <p class="meta">Street address here<br>City, ST 00000</p>
-        <p class="meta">11:00 — 24:00</p>
-        <a class="btn quiet" href="#locations">Get directions</a>
+        <p class="meta">Hours here</p>
       </article>
       <article class="loc panel">
-        <span class="status">Opens at 11</span>
-        <h3 class="d3">Airport Road</h3>
-        <p class="meta">Street address here<br>City, ST 00000</p>
-        <p class="meta">11:00 — 22:00</p>
-        <a class="btn quiet" href="#locations">Get directions</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="rewards" class="on-cream">
-  <div class="wrap two-col">
-    <div>
-      <span class="eyebrow">Tenth burger is on us</span>
-      <h2 class="d2">Join King Rewards</h2>
-      <p class="lede" style="margin-top:var(--s4)">Scan at the counter, collect points on everything you order, and skip the queue when you pick up.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s5)">
-        <a class="btn" href="#rewards">Join for free</a>
-        <a class="btn quiet" href="#rewards">Get the app</a>
-      </div>
-    </div>
-    <div class="art"><svg viewBox="0 0 320 308" role="img" aria-label="Double cheeseburger" style="width:100%;max-width:280px;display:block;margin:0 auto;filter:drop-shadow(0 16px 14px rgba(12,36,28,.28))"><use href="#b-double"/></svg></div>
-  </div>
-</section>
-
-<section class="on-cream" style="padding-top:0">
-  <div class="wrap">
-    <div class="duo">
-      <article class="panel">
+        <span class="status">We cater</span>
         <h3 class="d3">Catering</h3>
-        <p>Feeding an office, a team or a party. Trays, boxes and plenty of napkins.</p>
-        <a class="btn quiet" href="#">Get in touch</a>
+        <p class="meta">Ask us about catering for your next event.</p>
+        <p class="meta">Contact details here</p>
       </article>
-      <article class="panel">
-        <h3 class="d3">Franchise</h3>
-        <p>Open a Jumbo King of your own. We'll help with location, fit-out and training.</p>
-        <a class="btn quiet" href="#">Find out more</a>
-      </article>
-    </div>
-    <div class="signup" style="margin-top:var(--s9)">
-      <span class="eyebrow">Be first to know</span>
-      <h2 class="d2">Deals in your inbox</h2>
-      <form>
-        <label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
-        <input id="email" type="email" placeholder="you@email.com" autocomplete="email">
-        <button class="btn" type="submit">Sign me up</button>
-      </form>
-      <p class="fineprint">New burgers, specials and opening news. Unsubscribe any time.</p>
     </div>
   </div>
 </section>
 
-<footer class="on-green">
+<footer class="on-ink">
   <div class="wrap">
     <div class="foot-cols">
       <div>
         <h4>Menu</h4>
-        <ul><li><a href="#menu">Burgers</a></li><li><a href="#menu">Chicken</a></li><li><a href="#menu">Meat free</a></li><li><a href="#menu">Sides &amp; drinks</a></li></ul>
+        <ul><li><a href="#burgers">Burgers &amp; sandwiches</a></li><li><a href="#sides">Sides</a></li><li><a href="#breakfast">Breakfast</a></li><li><a href="#deals">Deals</a></li></ul>
       </div>
       <div>
         <h4>About</h4>
-        <ul><li><a href="#inside">What's inside</a></li><li><a href="#">Careers</a></li><li><a href="#">Franchise</a></li><li><a href="#">Our story</a></li></ul>
+        <ul><li><a href="#">Our story</a></li><li><a href="#">Careers</a></li><li><a href="#">Franchise</a></li><li><a href="#find">Catering</a></li></ul>
       </div>
       <div>
         <h4>Help</h4>
-        <ul><li><a href="#locations">Locations</a></li><li><a href="#">Contact us</a></li><li><a href="#">Allergens</a></li><li><a href="#">Accessibility</a></li></ul>
+        <ul><li><a href="#find">Locations</a></li><li><a href="#">Contact us</a></li><li><a href="#">Allergens</a></li><li><a href="#">Accessibility</a></li></ul>
       </div>
       <div>
         <h4>Follow</h4>
@@ -664,29 +548,14 @@
       </div>
     </div>
     <div class="foot-legal">
-      <span class="logo">Jumbo King<small>The one. The only.</small></span>
-      <p>Addresses, hours, prices and deals shown are placeholders until the real details are added.</p>
+      <div class="brand">
+        <img src="assets/img/logo.png" alt="" width="58" height="58">
+        <span>Jumbo King<br>Burger<small style="color:var(--orange)">Have a jumbo day!</small></span>
+      </div>
+      <p>Prices and items taken from the in-store menu. Addresses, hours and contact details are placeholders. Food images are illustrative.</p>
     </div>
   </div>
 </footer>
 
-<script>
-  var art = document.getElementById('anatomyArt');
-  var list = document.getElementById('partsList');
-  if (art && list) {
-    var highlight = function (name) {
-      art.classList.toggle('dimmed', !!name);
-      art.querySelectorAll('.part').forEach(function (p) {
-        p.classList.toggle('active', p.dataset.part === name);
-      });
-    };
-    list.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('mouseenter', function () { highlight(b.dataset.target); });
-      b.addEventListener('focus', function () { highlight(b.dataset.target); });
-      b.addEventListener('mouseleave', function () { highlight(null); });
-      b.addEventListener('blur', function () { highlight(null); });
-    });
-  }
-</script>
 </body>
 </html>
