@@ -141,12 +141,6 @@
   .loc .status { display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--orange-ink); }
   .loc .status::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--orange); }
 
-  /* menu boards */
-  .boards { display:grid; gap:var(--s5); grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
-  .boards figure { overflow:hidden; margin:0; }
-  .boards img { width:100%; height:auto; border-bottom:var(--border) solid var(--line); }
-  .boards figcaption { padding:var(--s3) var(--s4); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); }
-
   footer { padding:var(--s9) 0 var(--s6); }
   .foot-cols { display:grid; gap:var(--s6); grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
   .foot-cols h4 { font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:var(--orange); margin-bottom:var(--s3); }
@@ -172,7 +166,6 @@
       <a href="#sides">Sides</a>
       <a href="#deals">Deals</a>
       <a href="#breakfast">Breakfast</a>
-      <a href="#boards">Full menu</a>
       <a href="#find">Find us</a>
     </div>
   </div>
@@ -355,7 +348,7 @@
           <h3 class="d3">Fries &amp; Onion Rings</h3>
           <p class="desc">Crispy golden french fries.</p>
           <div class="prices">
-            <div><b>Small</b><strong>$2.99</strong></div>
+            <div><b>Small</b><strong>$2.29</strong></div>
             <div><b>Medium</b><strong>$3.49</strong></div>
             <div><b>Large</b><strong>$3.99</strong></div>
           </div>
@@ -380,7 +373,7 @@
           <h3 class="d3">Mozzarella Planks</h3>
           <p class="desc">Breaded mozzarella planks, fried until the cheese pulls.</p>
           <div class="prices">
-            <div><b>Each</b><strong>$2.99</strong></div>
+            <div><b>Ask in store</b><strong>—</strong></div>
           </div>
         </div>
       </article>
@@ -391,15 +384,15 @@
         <h3>Tossed Wings</h3>
         <ul>
           <li>Boneless 8 pc <span>$5.99</span></li>
-          <li>Bone-in 5 pc <span>$7.99</span></li>
+          <li>Bone-in 5 pc <span>$6.79</span></li>
         </ul>
         <p class="note">Sauces: BBQ, Buffalo, Nashville Hot, Honey Mustard.</p>
       </div>
       <div class="list panel">
-        <h3>Daily Value Items</h3>
+        <h3>Daily Deals</h3>
         <ul>
-          <li>Hamburger · pickles &amp; ketchup <span>$1.99</span></li>
-          <li>Cheeseburger · pickles &amp; ketchup <span>$2.29</span></li>
+          <li>Hamburger <span>$1.99</span></li>
+          <li>Cheeseburger <span>$2.29</span></li>
           <li>Bacon Cheeseburger <span>$2.49</span></li>
           <li>Crispy Jr. <span>$2.49</span></li>
           <li>Spicy Crispy Jr. <span>$2.49</span></li>
@@ -409,11 +402,10 @@
       <div class="list panel">
         <h3>Kids Meals</h3>
         <ul>
-          <li>Hamburger · pickles &amp; ketchup <span>$4.49</span></li>
-          <li>Cheeseburger · pickles &amp; ketchup <span>$4.99</span></li>
-          <li>Mac &amp; Cheese <span>$5.99</span></li>
-          <li>Chicken Nuggets 4 pc <span>$2.29</span></li>
-          <li>Chicken Nuggets 8 pc <span>$3.79</span></li>
+          <li>Hamburger <span>$4.49</span></li>
+          <li>Cheeseburger <span>$4.99</span></li>
+          <li>Mac &amp; Cheese <span>$4.99</span></li>
+          <li>Chicken Nuggets 4 pc <span>$4.99</span></li>
         </ul>
         <p class="note">Choice of apple juice, orange juice or milk.</p>
       </div>
@@ -427,58 +419,21 @@
       <span class="eyebrow">Served in the morning</span>
       <h2 class="d2">Breakfast</h2>
     </div>
-    <p class="lede" style="margin:calc(var(--s7) * -1) 0 var(--s7)">Value meals come in small. Upgrade to medium +$1, large +$2.</p>
-
-    <div class="grid" style="margin-bottom:var(--s7)">
-      <article class="item panel">
-        <div class="shot" style="background:var(--white)"><img src="assets/img/bk-croissant-sausage.jpg" alt="Croissant sausage egg and cheese" loading="lazy"></div>
-        <div class="body">
-          <h3 class="d3">Croissant Sausage Egg &amp; Cheese</h3>
-          <div class="prices"><div><b>Single</b><strong>$4.49</strong></div><div><b>Value meal</b><strong>$7.99</strong></div></div>
-        </div>
-      </article>
-      <article class="item panel">
-        <div class="shot" style="background:var(--white)"><img src="assets/img/bk-croissant-bacon.jpg" alt="Croissant bacon egg and cheese" loading="lazy"></div>
-        <div class="body">
-          <h3 class="d3">Croissant Bacon Egg &amp; Cheese or Ham</h3>
-          <div class="prices"><div><b>Single</b><strong>$5.49</strong></div><div><b>Value meal</b><strong>$7.99</strong></div></div>
-        </div>
-      </article>
-      <article class="item panel">
-        <div class="shot" style="background:var(--white)"><img src="assets/img/bk-biscuit-sausage.jpg" alt="Biscuit sausage egg and cheese" loading="lazy"></div>
-        <div class="body">
-          <h3 class="d3">Biscuit Sausage Egg &amp; Cheese</h3>
-          <div class="prices"><div><b>Single</b><strong>$5.49</strong></div><div><b>Value meal</b><strong>$7.99</strong></div></div>
-        </div>
-      </article>
-      <article class="item panel">
-        <div class="shot" style="background:var(--white)"><img src="assets/img/bk-biscuit-bacon.jpg" alt="Biscuit bacon egg and cheese" loading="lazy"></div>
-        <div class="body">
-          <h3 class="d3">Biscuit Bacon Egg &amp; Cheese or Ham</h3>
-          <div class="prices"><div><b>Single</b><strong>$5.49</strong></div><div><b>Value meal</b><strong>$7.99</strong></div></div>
-        </div>
-      </article>
-      <article class="item panel">
-        <div class="shot" style="background:var(--white)"><img src="assets/img/bk-burrito.jpg" alt="Breakfast burrito" loading="lazy"></div>
-        <div class="body">
-          <h3 class="d3">Breakfast Burrito</h3>
-          <p class="desc">Sausage or bacon.</p>
-          <div class="prices"><div><b>Single</b><strong>$5.49</strong></div><div><b>Value meal</b><strong>$7.99</strong></div></div>
-        </div>
-      </article>
-      <article class="item panel">
-        <div class="shot" style="background:var(--white)"><img src="assets/img/bk-pancakes.jpg" alt="Pancakes with sausage and egg" loading="lazy"></div>
-        <div class="body">
-          <h3 class="d3">Pancakes</h3>
-          <p class="desc">Sausage, bacon or ham.</p>
-          <div class="prices"><div><b>Single</b><strong>$4.99</strong></div><div><b>Value meal</b><strong>$7.99</strong></div></div>
-        </div>
-      </article>
-    </div>
-
     <div class="cols">
       <div class="list panel">
-        <h3>Breakfast Value Items</h3>
+        <h3>Breakfast</h3>
+        <ul>
+          <li>Croissant Sausage Egg &amp; Cheese <span>$2.49 · $7.99</span></li>
+          <li>Croissant Bacon Egg &amp; Cheese or Ham <span>$3.49 · $7.99</span></li>
+          <li>Biscuit Sausage Egg &amp; Cheese <span>$3.49 · $7.99</span></li>
+          <li>Biscuit Bacon Egg &amp; Cheese or Ham <span>$3.49 · $7.99</span></li>
+          <li>Breakfast Burrito <span>$5.49 · $7.99</span></li>
+          <li>Pancakes (Sausage, Bacon or Ham) <span>$4.99 · $7.99</span></li>
+        </ul>
+        <p class="note">Shown as single, then as a meal.</p>
+      </div>
+      <div class="list panel">
+        <h3>Breakfast Value</h3>
         <ul>
           <li>Hash Browns <span>$1.99</span></li>
           <li>Cinnamon Roll <span>$2.49</span></li>
@@ -497,11 +452,6 @@
           <li>Cinnamon Roll 2 pc <span>$3.99</span></li>
         </ul>
         <p class="note">Sundae flavours: strawberry, chocolate, KitKat, Oreo.</p>
-      </div>
-      <div class="list panel">
-        <h3>Fresh. Hot. Delicious.</h3>
-        <p class="note" style="margin-top:0">Made for you every morning.</p>
-        <p class="note">Value meals come in small size. Upgrade to medium for $1 or large for $2.</p>
       </div>
     </div>
   </div>
@@ -525,7 +475,7 @@
       <div class="list panel">
         <h3>Coffee &amp; Shakes</h3>
         <ul>
-          <li>Iced Coffee <span>$1.99 · $2.49 · $2.99</span></li>
+          <li>Iced Coffee <span>$1.99 · $2.29 · $2.49</span></li>
           <li>Ice Cream Shakes <span>$3.99 · $4.49 · $4.99</span></li>
           <li>Hot Coffee / Tea <span>$1.29 · $1.99 · $2.29</span></li>
         </ul>
@@ -577,25 +527,6 @@
   </div>
 </section>
 
-<section id="boards" class="on-cream" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-top">
-      <span class="eyebrow">Exactly as it hangs in store</span>
-      <h2 class="d2">The full menu boards</h2>
-    </div>
-    <div class="boards">
-      <figure class="panel">
-        <img src="assets/img/board-b.jpg" alt="Beverages, desserts, sides, daily value items and kids meals menu board" loading="lazy">
-        <figcaption>Beverages · Desserts · Sides · Daily Value · Kids</figcaption>
-      </figure>
-      <figure class="panel">
-        <img src="assets/img/board-a.jpg" alt="Breakfast menu board with value meals and breakfast value items" loading="lazy">
-        <figcaption>Breakfast</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <footer class="on-ink">
   <div class="wrap">
     <div class="foot-cols">
@@ -621,7 +552,7 @@
         <img src="assets/img/logo.png" alt="" width="58" height="58">
         <span>Jumbo King<br>Burger<small style="color:var(--orange)">Have a jumbo day!</small></span>
       </div>
-      <p>Prices and items taken from the in-store menu boards. Addresses, hours and contact details are placeholders. Food images are illustrative. 2,000 calories a day is used for general nutrition advice, but calorie needs may vary.</p>
+      <p>Prices and items taken from the in-store menu. Addresses, hours and contact details are placeholders. Food images are illustrative.</p>
     </div>
   </div>
 </footer>
